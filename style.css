@@ -1,0 +1,961 @@
+/* General Setup */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8;
+    color: #333;
+}
+:root {
+    --primary-red: #d9000d;
+    --accent-yellow: #ffb700;
+    --text-dark: #222;
+    --text-light: #fff;
+    --bg-white: #fff;
+    --bg-light-gray: #f1f1f1;
+    --icon-green: #008080;
+}
+/* Placeholder Styling */
+.image-placeholder, .logo-placeholder-sq, .logo-placeholder { background-color: #ccc; border-radius: 8px; }
+.logo-placeholder-sq { width: 30px; height: 30px; background-color: var(--primary-red); margin-right: 8px; border-radius: 4px; }
+.student-img-placeholder { height: 250px; width: 100%; }
+.program-img-placeholder { height: 180px; width: 100%; border-top-left-radius: 10px; border-top-right-radius: 10px; }
+.partner-logo { width: 120px; height: 40px; line-height: 40px; border: 1px solid #ddd; font-size: 12px; }
+
+/* 1. Header (Unchanged) */
+.header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background-color: var(--bg-white); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+.logo { display: flex; align-items: center; font-size: 16px; font-weight: 600; }
+.logo-text { color: var(--primary-red); }
+.btn-call { background-color: var(--primary-red); color: var(--text-light); border: none; padding: 10px 20px; border-radius: 5px; font-size: 16px; cursor: pointer; }
+
+/* 2. Hero Section (Unchanged Layout) */
+.hero-section { display: flex; padding: 20px 5% 0; background-color: var(--bg-white); gap: 20px; position: relative; }
+.hero-content { flex: 3; padding-top: 20px; }
+.hero-visual-container { flex: 2; position: relative; padding-top: 20px; }
+.hero-headline { font-size: 32px; font-weight: 800; line-height: 1.1; margin-top: 0; position: relative; color: var(--text-dark); }
+.accent-line { position: absolute; top: -5px; left: 0; width: 140px; height: 8px; background-color: var(--accent-yellow); border-radius: 4px; transform: rotate(-3deg); z-index: 1; }
+.hero-subheadline { font-size: 14px; color: #666; margin-bottom: 20px; }
+.benefits-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.benefit-card { flex: 1 1 120px; padding: 15px 10px; background-color: var(--bg-white); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); font-size: 13px; font-weight: 600; text-align: center; }
+.benefit-card i { display: block; margin-bottom: 5px; color: var(--icon-green); font-size: 18px; }
+.stat-card { flex: 1 1 120px; padding: 15px 10px; background-color: var(--bg-white); border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); font-size: 13px; font-weight: 600; text-align: center; color: var(--primary-red); }
+.stat-card strong { font-size: 20px; display: block; line-height: 1.2; }
+.stat-card small { display: block; font-size: 11px; font-weight: 400; color: #555; margin-bottom: 5px; }
+.stat-card hr { border: none; height: 1px; background-color: #eee; margin: 5px 15%; }
+
+/* 3. NEW: Offer Timer Section */
+.offer-timer-section {
+    background-color: var(--bg-light-gray);
+    padding: 20px 5%;
+    text-align: center;
+    border-top: 5px solid var(--accent-yellow);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.offer-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-red);
+    margin-top: 0;
+}
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.time-box {
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    padding: 10px 15px;
+    border-radius: 5px;
+    min-width: 70px;
+}
+.time-box span {
+    font-size: 28px;
+    font-weight: 800;
+    display: block;
+    line-height: 1;
+}
+.time-box small {
+    font-size: 12px;
+}
+
+/* Discount and Internship Highlight */
+.highlight-box {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 20px;
+}
+.price-highlight {
+    background-color: var(--bg-white);
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: 2px solid var(--primary-red);
+    font-weight: 700;
+}
+.original-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 18px;
+    margin-right: 10px;
+}
+.discount-price {
+    color: var(--primary-red);
+    font-size: 32px;
+    display: inline-block;
+    animation: pulse 1.5s infinite;
+}
+.label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-top: 5px;
+}
+.internship-highlight {
+    background-color: var(--icon-green);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-align: left;
+}
+.internship-highlight i {
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+/* 4. Program Showcase (4-Column Grid) */
+.programs-section { padding: 20px 5% 10px; background-color: var(--bg-white); }
+.section-title-red { font-size: 22px; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; padding-left: 15px; position: relative; display: inline-block; }
+.red-bar-small { position: absolute; top: 50%; transform: translateY(-50%); left: -2px; width: 8px; height: 80%; background-color: var(--primary-red); border-radius: 2px; }
+.programs-grid { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+
+.program-card { 
+    /* ... existing sizing styles ... */
+    background-color: var(--bg-white); 
+    border-radius: 5px; 
+    overflow: hidden; 
+    text-align: center; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+    margin-bottom: 10px;
+    
+    /* Interactive Styling */
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border 0.3s; 
+    cursor: pointer;
+    border: 1px solid transparent; 
+}
+
+.program-card:hover {
+    transform: translateY(-8px); /* Lift on Hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); 
+    border: 1px solid var(--primary-red); /* Red Border */
+}
+
+.program-card:hover p {
+    color: var(--primary-red); /* Text turns Red on Hover */
+}
+
+
+/* 5. NEW: 31 Days Content and Schedule */
+.schedule-section {
+    display: flex;
+    gap: 30px;
+    padding: 30px 5%;
+    background-color: var(--bg-light-gray);
+}
+.provide-box, .schedule-box {
+    flex: 1;
+    background-color: var(--bg-white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.schedule-section h3 {
+    color: var(--primary-red);
+    margin-top: 0;
+    border-bottom: 2px solid var(--accent-yellow);
+    padding-bottom: 10px;
+    font-size: 20px;
+}
+.provide-box ul {
+    list-style: none;
+    padding: 0;
+}
+.provide-box li {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+.provide-box li i {
+    color: var(--icon-green);
+    margin-right: 8px;
+}
+.schedule-item {
+    padding: 8px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 15px;
+}
+.schedule-item strong {
+    color: var(--text-dark);
+}
+
+/* 6. Content Partners (Unchanged) */
+.partners-section { padding: 30px 5%; text-align: center; background-color: var(--bg-white); }
+.partners-logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 20px; padding: 20px; background-color: var(--bg-white); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); border-radius: 10px; margin-bottom: 20px; }
+
+/* 7. University Value & Main CTA (Unchanged) */
+.cta-section { background-color: var(--primary-red); padding: 30px 5%; text-align: left; margin-top: 10px; }
+.cta-headline { font-size: 24px; color: var(--text-light); margin: 0 0 10px 0; font-weight: 700; line-height: 1.2; }
+.cta-text { font-size: 14px; color: rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.btn-apply { display: block; background-color: var(--primary-red); border: 2px solid var(--text-light); color: var(--text-light); font-weight: 700; padding: 15px 0; border-radius: 5px; text-decoration: none; font-size: 18px; text-align: center; }
+
+/* 8. Footer (Unchanged) */
+.footer { padding: 10px; text-align: center; background-color: #eee; font-size: 12px; color: #555; }
+
+/* POP-UP ENQUIRY FORM STYLES */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.popup-content {
+    background-color: var(--bg-white);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.popup-content h3 {
+    color: var(--primary-red);
+    margin-top: 0;
+    font-size: 24px;
+}
+.popup-content p {
+    color: #666;
+    margin-bottom: 20px;
+}
+.popup-content input, .popup-content select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+.popup-submit-btn {
+    width: 100%;
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+}
+
+/* FLOATING CHATBOT STYLES */
+/* FLOATING CHATBOT BUTTON - REFINED */
+.chatbot-toggle-btn {
+    position: fixed;
+    bottom: 100px;        /* Thoda upar */
+    right: 0;             /* Right edge ke touch ke liye */
+    margin-right: 0;
+    background-color: var(--icon-green); /* Original color */
+    color: #fff;
+    border: none;
+    padding: 10px 16px;   /* Size thoda chhota */
+    border-radius: 50px 0 0 50px; /* Edge touch ke liye rounded left */
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 9999;
+
+    /* Professional 3D shadow */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2),
+                0 0 10px rgba(0,0,0,0.1) inset;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect with glow */
+.chatbot-toggle-btn:hover,
+.chatbot-toggle-btn.active-glow {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35),
+                0 0 12px rgba(0,255,200,0.5); /* Glow effect */
+}
+
+/* Floating animation - smooth side-to-side (right-end subtle) */
+@keyframes float-right {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-3px) translateY(-2px); }
+    50% { transform: translateX(-6px) translateY(0); }
+    75% { transform: translateX(-3px) translateY(2px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+.chatbot-toggle-btn {
+    animation: float-right 3s infinite ease-in-out;
+}
+
+.chatbot-toggle-btn i {
+    margin-right: 5px;
+}
+
+.chatbot-toggle-btn i {
+    margin-right: 5px;
+}
+.chatbot-interface {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 300px;
+    height: 400px;
+    background-color: var(--bg-white);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    z-index: 1000;
+}
+.chatbot-header {
+    background-color: var(--icon-green);
+    color: var(--text-light);
+    padding: 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-weight: 600;
+    position: relative;
+}
+.chatbot-header .close-btn {
+    top: 5px;
+    right: 10px;
+    color: var(--text-light);
+}
+.chatbot-body {
+    flex-grow: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background-color: #f7f7f7;
+}
+.chatbot-body::-webkit-scrollbar {
+    width: 6px;
+}
+.chatbot-body::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 3px;
+}
+.chatbot-interface input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+.chat-message {
+    padding: 8px 12px;
+    border-radius: 15px;
+    margin-bottom: 8px;
+    max-width: 80%;
+    font-size: 14px;
+}
+.bot-message {
+    background-color: #e0f7fa;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+}
+.user-message {
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 992px) {
+    .program-card { flex: 1 1 calc(50% - 10px); max-width: calc(50% - 10px); } /* 2 columns on tablet */
+    .schedule-section { flex-direction: column; }
+}
+
+@media (max-width: 576px) {
+    .program-card { flex: 1 1 100%; max-width: 100%; } /* 1 column on mobile */
+    .hero-section { flex-direction: column; text-align: center; }
+    .hero-headline { font-size: 28px; }
+    .accent-line { left: 50%; transform: translateX(-50%) rotate(-3deg); }
+    .highlight-box { flex-direction: column; }
+    .chatbot-interface { width: 90%; left: 5%; }
+}
+
+/* Keyframe for Discount Pulse */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}/* Hero Section */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+}
+
+/* Student Image Placeholder */
+.student-img-placeholder {
+    width: 100%;
+    max-width: 350px;   /* box chhota ho jayega */
+    height: 250px;      /* box ki height chhoti */
+    margin: 0 auto;     /* center align if needed */
+}
+
+.student-img-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* crop hoga but stretch nahi */
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+
+/* floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    
+}
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.program-card {
+    text-align: center;
+    background: #fff;
+    padding: 10px;  /* yaha padding kam ki */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    overflow: hidden; /* image card se bahar na nikle */
+}
+
+.program-card:hover {
+    transform: translateY(-5px);
+}
+
+.program-img-box {
+    width: 100%;
+    height: 150px;  /* image box ko bada kar diya */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.program-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* image pura frame cover karegi */
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.program-img-box img:hover {
+    transform: scale(1.08);  /* thoda zoom hover effect */
+}
+
+
+/* --- MODIFIED: Offer Timer Section (.offer-timer-section) --- */
+.offer-timer-section {
+    /* Existing Styles */
+    background-color: var(--bg-light-gray);
+    /* ... */
+    
+    /* New: Subtle background animation */
+    background-image: linear-gradient(135deg, var(--bg-light-gray) 0%, #fff 100%);
+    position: relative;
+}
+
+/* --- MODIFIED: Countdown Time Boxes (.time-box) --- */
+.time-box {
+    /* Existing Styles */
+    background-color: var(--primary-red);
+    /* ... */
+    
+    /* New: Box shadow for depth and 3D flip on hover */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+    transform-style: preserve-3d;
+}
+
+.time-box:hover {
+    /* 3D Flip Effect */
+    transform: rotateY(15deg) scale(1.05); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* --- MODIFIED: Discount Price (Pulse is already good, adding an animation to the label) --- */
+.discount-price {
+    /* Existing Styles */
+    /* ... */
+    animation: pulse 1.2s infinite; /* Make the pulse slightly faster */
+    position: relative;
+    z-index: 2;
+}
+
+.price-highlight .label {
+    /* New: Text pop-in animation on load */
+    animation: pop-in 1s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* --- NEW KEYFRAME: Text Pop-in --- */
+@keyframes pop-in {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- MODIFIED: Internship Highlight Badge --- */
+.internship-highlight {
+    /* Existing Styles */
+    background-color: var(--icon-green);
+    /* ... */
+    
+    /* New: Waving Animation for Attention */
+    transition: all 0.3s;
+    animation: wave-attention 3s infinite alternate; 
+}
+
+/* --- NEW KEYFRAME: Waving Attention --- */
+@keyframes wave-attention {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.02) rotate(1deg); }
+    100% { transform: scale(1) rotate(-1deg); }
+}
+
+/* ===== PARTNERS GRID ===== */
+.partners-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.partner-logo {
+    width: 120px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.partner-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.partner-logo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* --- NEW: FIXED BOTTOM APPLY NOW BAR (MAXIMUM ATTRACTION) --- */
+.apply-now-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    
+    /* High Contrast: Brand Red Background */
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%; /* Thoda zyada padding, but still compact */
+    
+    /* Animation setup: Starts hidden, ready to slide up */
+    transform: translateY(100%); 
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease-out; /* Smooth and bouncy slide */
+    
+    /* Strong Shadow */
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.4); 
+    z-index: 9998;
+}
+
+.apply-now-bar .bar-text {
+    margin: 0;
+    font-size: 18px; 
+    font-weight: 800; /* Extra bold text for impact */
+    text-transform: uppercase;
+    flex-grow: 1; 
+    
+    /* Subtler text pulse/flash effect */
+    animation: subtle-flash 3s infinite ease-in-out;
+}
+
+/* --- THE BUTTON: Main Attraction --- */
+.apply-now-bar button {
+    /* Explosive Yellow Button for maximum contrast on Red background */
+    background-color: var(--accent-yellow);
+    color: var(--text-dark); /* Black text on yellow button */
+    
+    border: none;
+    padding: 12px 22px; /* Bigger tap target */
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 900; /* Super bold text */
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    
+    flex-shrink: 0; 
+    transition: all 0.2s;
+    
+    /* Attention grabbing animation */
+    animation: button-pop 1s ease-out infinite alternate; 
+}
+
+/* Hover Effect: Show user the button is interactive */
+.apply-now-bar button:hover {
+    background-color: #ffc940; /* Lighter yellow */
+    transform: scale(1.05); /* Slightly zooms in */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- KEYFRAME ANIMATIONS FOR ATTRACTIVENESS --- */
+
+/* 1. Subtle Text Flash (Makes the "LIMITED SEATS" stand out) */
+@keyframes subtle-flash {
+    0%, 100% { text-shadow: 0 0 0px var(--text-light); }
+    50% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+}
+
+/* 2. Button Pop/Pulse (Makes the button feel alive) */
+@keyframes button-pop {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 183, 0, 0.7); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 183, 0, 0); }
+}
+
+/* --- RESPONSIVENESS (Ensuring mobile attractiveness) --- */
+body {
+    padding-bottom: 60px; /* Increased to accommodate the slightly taller bar */
+}
+
+@media (max-width: 576px) {
+    .apply-now-bar {
+        padding: 8px 15px; /* Smaller padding on mobile */
+    }
+    .apply-now-bar .bar-text {
+        font-size: 15px;
+        margin-right: 5px; /* Space between text and button */
+    }
+    .apply-now-bar button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    body {
+        padding-bottom: 50px; 
+    }
+}
+/* ROOT VARIABLES (Make sure these are defined) */
+:root {
+    --primary-red: #dc3725; /* Deep Red */
+    --text-light: #fff;
+}
+
+/* Call Button - Premium Styling */
+.btn-call {
+    /* Base Styles (Keep these) */
+    text-decoration: none;
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 50px; /* Fully rounded pill shape for modern look */
+    font-weight: 700; /* Bolder text */
+    font-size: 16px; 
+    display: inline-flex; /* Icon and text alignment */
+    align-items: center;
+    gap: 8px; /* Space between icon and text */
+
+    /* Premium 3D Shadow for Depth */
+    box-shadow: 0 5px 15px rgba(192, 57, 43, 0.4); 
+
+    /* Smooth Transition for all effects */
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+    
+    /* NEW: Continuous Animation */
+    animation: phone-jiggle 2.5s ease-in-out infinite 1s; /* Start after 1 second delay */
+}
+
+/* Hover Effect: Lift and Glow */
+.btn-call:hover {
+    background-color: #A93226; /* Slightly darker on hover */
+    transform: translateY(-3px) scale(1.05); /* Lifts up and zooms slightly */
+    /* Stronger Glow Effect */
+    box-shadow: 0 8px 25px rgba(192, 57, 43, 0.6), 
+                0 0 10px rgba(255, 255, 255, 0.8) inset; /* Subtle inner white glow */
+}
+
+/* --- KEYFRAME ANIMATION: JIGGLE (Attention-Grabbing) --- */
+@keyframes phone-jiggle {
+    0%, 100% { transform: rotate(0deg); }
+    10% { transform: rotate(5deg); }
+    20% { transform: rotate(-5deg); }
+    30% { transform: rotate(3deg); }
+    40% { transform: rotate(-3deg); }
+    50% { transform: rotate(0deg); } /* Pause */
+    
+    /* 51% to 99% button rests */
+    51%, 99% { transform: rotate(0deg); }
+}
+
+/* Separate Animation for the Phone Icon (Optional) */
+.btn-call i.fas.fa-phone-alt {
+    /* Continuous, subtle breathing effect on the icon */
+    animation: icon-pulse 1.5s infinite; 
+}
+
+@keyframes icon-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+
+
+/* KEYFRAME: Gradient Movement */
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+/* --- OUR EXPERT MENTORS SECTION --- */
+.mentors-section {
+    padding: 60px 5%;
+    background-color: var(--bg-white); /* Clean white background */
+    text-align: center;
+}
+.mentors-intro {
+    max-width: 800px;
+    margin: 15px auto 40px auto;
+    font-size: 16px;
+    color: #666;
+}
+
+.mentors-carousel-container {
+    width: 100%;
+    overflow: hidden; /* Hide parts of cards not in view */
+    position: relative;
+    padding: 20px 0; /* Vertical padding */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); /* Subtle shadow for the carousel */
+    border-radius: 15px;
+}
+
+.mentors-carousel-track {
+    display: flex;
+    width: max-content; /* Make sure it's wide enough for all cards */
+    animation: scroll-mentors 25s linear infinite; /* Auto scroll */
+}
+
+.mentor-card {
+    flex: 0 0 auto; /* Don't grow, don't shrink, auto basis */
+    width: 280px; /* Fixed width for each mentor card */
+    margin: 0 15px; /* Spacing between cards */
+    background-color: var(--bg-light-gray); /* Light grey card background */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.mentor-card:hover {
+    transform: translateY(-8px) scale(1.02); /* Lift and slightly zoom on hover */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background-color: var(--bg-white);
+}
+
+.mentor-img-box {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Circular image */
+    overflow: hidden;
+    margin: 0 auto 15px auto;
+    border: 4px solid var(--primary-red); /* Red border for premium */
+    box-shadow: 0 0 0 5px rgba(192, 57, 43, 0.2); /* Subtle outer glow */
+}
+.mentor-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mentor-card h4 {
+    font-size: 1.4em;
+    color: var(--text-dark);
+    margin: 10px 0 5px 0;
+}
+.mentor-card p {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+}
+.social-links {
+    margin-top: 10px;
+}
+.social-links a {
+    color: var(--primary-red);
+    font-size: 1.2em;
+    margin: 0 8px;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.social-links a:hover {
+    color: var(--accent-yellow); /* Yellow on hover */
+    transform: scale(1.2);
+}
+
+/* KEYFRAME for Mentor Carousel Scroll */
+@keyframes scroll-mentors {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(calc(-290px * 4)); /* (mentor-card width + margin-right) * number of unique cards */
+    }
+}
+
+/* Pause animation on hover */
+.mentors-carousel-container:hover .mentors-carousel-track {
+    animation-play-state: paused;
+}
+/* --- Testimonials Section Styles --- */
+.testimonials-section {
+    padding: 40px 20px;
+    background-color: #f7f7f7;
+    text-align: center;
+}
+
+.testimonials-section .section-title-red {
+    margin-bottom: 40px;
+}
+
+/* Swiper Container */
+.myTestimonialSwiper {
+    width: 100%;
+    padding: 10px 0;
+}
+
+/* Individual Testimonial Card */
+.testimonial-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: 280px; /* Consistent height for all cards */
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Profile area (Image and Name) */
+.testimonial-profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.testimonial-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 3px solid var(--accent-red, #ff5757); /* Assuming a red color from your existing design */
+}
+
+.profile-details h4 {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--dark-text, #192a4e);
+    margin: 0;
+}
+
+.profile-details p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #444;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Pushes the stars to the bottom */
+}
+
+.review-stars .fas {
+    color: gold; /* Star color */
+    margin: 0 2px;
+}
+
+/* Swiper Navigation (Arrows) */
+.swiper-button-next,
+.swiper-button-prev {
+    color: var(--accent-red, #ff5757); /* Set arrow color */
+    background-color: #fff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Swiper Pagination (Dots) */
+.swiper-pagination-bullet-active {
+    background: var(--accent-red, #ff5757); /* Set active dot color */
+}
+
+/* Hide navigation buttons on smaller screens if you prefer */
+@media (max-width: 768px) {
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none;
+    }
+}
